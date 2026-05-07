@@ -9,29 +9,35 @@ class HomePage extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.black,
       body: Stack(
-        fit: StackFit.expand,
         children: [
-          // Background Image
-          Image.asset(
-            AppAssets.background,
-            fit: BoxFit.cover,
-            errorBuilder: (context, error, stackTrace) =>
-                const Center(child: Text('Erro ao carregar fundo', style: TextStyle(color: Colors.white))),
-          ),
-          
-          // Your new layout starts here
-          const Center(
-            child: Text(
-              'Pronto para recomeçar!',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                shadows: [Shadow(blurRadius: 10, color: Colors.black)],
-              ),
-            ),
-          ),
+          // Background Image with +2px width overflow
+          const _BackgroundLayer(),
         ],
+      ),
+    );
+  }
+}
+
+class _BackgroundLayer extends StatelessWidget {
+  const _BackgroundLayer();
+
+  @override
+  Widget build(BuildContext context) {
+    return RepaintBoundary(
+      child: OverflowBox(
+        minWidth: 0.0,
+        minHeight: 0.0,
+        maxWidth: double.infinity,
+        maxHeight: double.infinity,
+        child: Image.asset(
+          AppAssets.background,
+          fit: BoxFit.cover,
+          width: MediaQuery.of(context).size.width + 4,
+          height: MediaQuery.of(context).size.height,
+          alignment: Alignment.center,
+          errorBuilder: (context, error, stackTrace) =>
+              const SizedBox.expand(child: DecoratedBox(decoration: BoxDecoration(color: Colors.black))),
+        ),
       ),
     );
   }
